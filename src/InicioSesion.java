@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Inicio {
+public class InicioSesion {
     public static void main(String[] args) throws Exception {
 
         final String USER = "user";
