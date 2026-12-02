@@ -16,24 +16,50 @@ public class InicioSesion {
         String usuario;
         String contrasenya;
         String msg = MSG_INICIO_OK;
+        int intentos = 0;
 
         Scanner sc = new Scanner(System.in);
 
-        System.out.print(PETICION_USER);
+        /*System.out.print(PETICION_USER);
         usuario = sc.nextLine().trim();
 
         System.out.print(PETICION_PASS);
-        contrasenya = sc.nextLine().trim();
+        contrasenya = sc.nextLine().trim();*/
 
-        if(USER.equals(usuario) && !PASSWORD.equals(contrasenya)){
+        while(intentos < 3){
+            System.out.print(PETICION_USER);
+            usuario = sc.nextLine().trim();
+
+            System.out.print(PETICION_PASS);
+            contrasenya = sc.nextLine().trim();
+
+            if(USER.equals(usuario) && !PASSWORD.equals(contrasenya)){
+                msg = MSG_PASS_FAIL;
+            }
+            else if(!USER.equals(usuario)){
+                msg = MSG_USER_FAIL;
+            }
+            else{
+                msg = MSG_INICIO_OK;
+                break;
+            }
+
+            if (intentos >= 3) {
+                System.out.println("Has sido bloqueado");
+                break;
+            }
+            intentos++;
+            System.out.println(msg);
+        }
+
+        /*if(USER.equals(usuario) && !PASSWORD.equals(contrasenya)){
             msg = MSG_PASS_FAIL;
         }
         else if(!USER.equals(usuario)){
             msg = MSG_USER_FAIL;
         }
         
-
-        System.out.println(msg);
+        System.out.println(msg);*/
 
         sc.close();
     }
