@@ -25,12 +25,13 @@ public class Inicio {
         System.out.print(PETICION_PASS);
         contrasenya = sc.nextLine().trim();
 
-        if(!USER.equals(usuario)){
-            msg = MSG_USER_FAIL;
-        }
-        else if(USER.equals(usuario) && !PASSWORD.equals(contrasenya)){
+        if(USER.equals(usuario) && !PASSWORD.equals(contrasenya)){
             msg = MSG_PASS_FAIL;
         }
+        else if(!USER.equals(usuario)){
+            msg = MSG_USER_FAIL;
+        }
+        
 
         System.out.println(msg);
 
